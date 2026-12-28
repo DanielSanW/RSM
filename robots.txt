@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://roentgen-service-muenchen.de/sitemap.xml

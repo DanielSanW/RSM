@@ -1,0 +1,612 @@
+@font-face {
+  font-family: "Barlow";
+  src: url("/fonts/barlow-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow";
+  src: url("/fonts/barlow-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow";
+  src: url("/fonts/barlow-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  src: url("/fonts/barlow-semi-condensed-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --weiss: #ffffff;
+  --linie: #c5d6e1;
+  --feldrand: #6a8294;
+  --fehler: #b3261e;
+  --film-900: #0b2a40;
+  --film-700: #12476b;
+  --film-600: #1a5e8c;
+  --film-400: #5e9cc2;
+  --film-300: #8dc3e3;
+  --film-100: #dcebf4;
+  --film-50: #f2f7fa;
+  --ruf: #ffb81c;
+  --ruf-tief: #f2a500;
+  --text-leise: #4a6275;
+  --abstand-1: 4px;
+  --abstand-2: 8px;
+  --abstand-3: 12px;
+  --abstand-4: 16px;
+  --abstand-5: 24px;
+  --abstand-6: 40px;
+  --abstand-7: 64px;
+  --abstand-8: 96px;
+  --radius-feld: 4px;
+  --radius-knopf: 8px;
+  --inhalt: 1200px;
+  --schrift: "Barlow", "Segoe UI", sans-serif;
+  --schrift-titel: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--film-900);
+  background: var(--weiss);
+  font-family: var(--schrift);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--film-600);
+}
+
+a:hover {
+  color: var(--film-700);
+}
+
+:focus-visible {
+  outline: 3px solid var(--film-700);
+  outline-offset: 3px;
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--weiss);
+}
+
+.sprung {
+  position: absolute;
+  left: var(--abstand-4);
+  top: -100px;
+  z-index: 20;
+  padding: var(--abstand-3) var(--abstand-4);
+  background: var(--weiss);
+  color: var(--film-900);
+}
+
+.sprung:focus {
+  top: var(--abstand-4);
+}
+
+.wrap {
+  width: min(100% - 32px, var(--inhalt));
+  margin-inline: auto;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--linie);
+  background: var(--weiss);
+}
+
+.kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--abstand-4);
+  padding-block: var(--abstand-4);
+}
+
+.wortmarke {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.wortmarke img {
+  display: block;
+  width: auto;
+  height: 48px;
+}
+
+.kopf-rechts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--abstand-4) var(--abstand-5);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-3) var(--abstand-5);
+}
+
+.nav a {
+  color: var(--film-700);
+  text-decoration: none;
+  font-weight: 500;
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav a[aria-current="page"] {
+  color: var(--film-900);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ruf-knopf {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 12px 20px;
+  border-radius: var(--radius-knopf);
+  background: var(--ruf);
+  color: var(--film-900);
+  text-decoration: none;
+  font-family: var(--schrift-titel);
+  font-weight: 600;
+}
+
+.ruf-knopf:hover,
+.ruf-knopf:focus-visible {
+  background: var(--ruf-tief);
+  color: var(--film-900);
+}
+
+.ruf-knopf .ruf-label {
+  font-family: var(--schrift);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.ruf-knopf .ruf-nummer {
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.ruf-knopf-gross {
+  width: 100%;
+  max-width: 36rem;
+  min-height: 96px;
+  padding: 16px 24px;
+  margin-block: var(--abstand-5);
+}
+
+.ruf-knopf-gross .ruf-label {
+  font-size: 17px;
+}
+
+.ruf-knopf-gross .ruf-nummer {
+  font-size: clamp(36px, 8vw, 64px);
+  line-height: 0.95;
+}
+
+.ruf-zeiten {
+  margin: 0 0 var(--abstand-4);
+  color: var(--text-leise);
+  font-size: 15px;
+}
+
+.hinweis {
+  margin: 0 0 var(--abstand-6);
+  max-width: 46rem;
+  color: var(--text-leise);
+}
+
+.hero {
+  padding-block: var(--abstand-6) var(--abstand-5);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--schrift-titel);
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0 0 var(--abstand-4);
+}
+
+h1 {
+  font-size: clamp(36px, 7vw, 56px);
+  max-width: 16ch;
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 36px);
+}
+
+h3 {
+  font-size: 24px;
+}
+
+.einleitung {
+  margin: 0 0 var(--abstand-4);
+  max-width: 42rem;
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+.hero p,
+.abschnitt p,
+.fliesstext {
+  max-width: 46rem;
+}
+
+.abschnitt {
+  padding-block: var(--abstand-7);
+  border-top: 1px solid var(--linie);
+}
+
+.abschnitt-flaeche {
+  background: var(--film-50);
+  border-top: 0;
+}
+
+.liste {
+  list-style: none;
+  margin: var(--abstand-5) 0 0;
+  padding: 0;
+  max-width: 52rem;
+}
+
+.liste li {
+  display: grid;
+  gap: var(--abstand-2);
+  padding-block: var(--abstand-5);
+  border-top: 1px solid var(--linie);
+}
+
+.liste li:last-child {
+  border-bottom: 1px solid var(--linie);
+}
+
+.liste a {
+  color: var(--film-900);
+  font-family: var(--schrift-titel);
+  font-size: 24px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.liste a:hover {
+  color: var(--film-700);
+  text-decoration: underline;
+}
+
+.liste strong {
+  font-family: var(--schrift-titel);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.liste p {
+  margin: 0;
+  color: var(--text-leise);
+}
+
+.ablauf {
+  display: grid;
+  gap: 0;
+  margin-top: var(--abstand-5);
+}
+
+.ablauf article {
+  padding: var(--abstand-5);
+  background: var(--film-100);
+}
+
+.ablauf article:nth-child(2) {
+  background: var(--film-300);
+}
+
+.ablauf article:nth-child(3) {
+  background: var(--film-700);
+  color: var(--weiss);
+}
+
+.ablauf .schritt {
+  margin: 0 0 var(--abstand-2);
+  font-family: var(--schrift-titel);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.ablauf h3 {
+  margin-bottom: var(--abstand-2);
+}
+
+.ablauf p {
+  margin: 0;
+}
+
+.faq {
+  margin: var(--abstand-5) 0 0;
+  max-width: 52rem;
+}
+
+.faq details {
+  border-top: 1px solid var(--linie);
+  padding-block: var(--abstand-4);
+}
+
+.faq details:last-child {
+  border-bottom: 1px solid var(--linie);
+}
+
+.faq summary {
+  cursor: pointer;
+  font-family: var(--schrift-titel);
+  font-size: 24px;
+  font-weight: 600;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+}
+
+.faq p {
+  margin: var(--abstand-3) 0 0;
+}
+
+.formular {
+  display: grid;
+  gap: var(--abstand-4);
+  max-width: 36rem;
+  margin-top: var(--abstand-5);
+}
+
+.formular[hidden] {
+  display: none;
+}
+
+.feld {
+  display: grid;
+  gap: var(--abstand-2);
+}
+
+.feld label {
+  font-weight: 500;
+}
+
+.feld .optional {
+  color: var(--text-leise);
+  font-weight: 400;
+}
+
+.feld input,
+.feld textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid var(--feldrand);
+  border-radius: var(--radius-feld);
+  background: var(--weiss);
+  color: var(--film-900);
+  font: inherit;
+}
+
+.feld textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.feld input[aria-invalid="true"],
+.feld textarea[aria-invalid="true"] {
+  border-color: var(--fehler);
+}
+
+.feld-fehler {
+  margin: 0;
+  color: var(--fehler);
+  font-size: 15px;
+}
+
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: var(--radius-knopf);
+  background: var(--film-700);
+  color: var(--weiss);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.knopf:hover {
+  background: var(--film-900);
+}
+
+.platzhalter {
+  margin: 0 0 var(--abstand-5);
+  padding: var(--abstand-4);
+  border: 1px solid var(--linie);
+  background: var(--film-50);
+  max-width: 46rem;
+}
+
+.platzhalter strong {
+  display: block;
+  margin-bottom: var(--abstand-2);
+}
+
+.bestaetigung {
+  margin-top: var(--abstand-5);
+  padding: var(--abstand-5);
+  background: var(--film-50);
+  border: 1px solid var(--linie);
+  max-width: 46rem;
+}
+
+.bestaetigung[hidden] {
+  display: none;
+}
+
+.site-footer {
+  margin-top: var(--abstand-7);
+  padding-block: var(--abstand-6);
+  background: var(--film-900);
+  color: var(--weiss);
+}
+
+.fuss {
+  display: grid;
+  gap: var(--abstand-5);
+}
+
+.fuss p {
+  margin: var(--abstand-3) 0 0;
+  max-width: 36rem;
+  color: var(--film-100);
+  font-size: 15px;
+}
+
+.site-footer a {
+  color: var(--weiss);
+}
+
+.site-footer a:hover {
+  color: var(--film-100);
+}
+
+.fuss-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-4) var(--abstand-5);
+}
+
+.fuss-links a {
+  color: var(--weiss);
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+}
+
+
+.rechtliches h1 {
+  max-width: none;
+}
+
+.rechtliches h2 {
+  margin-top: var(--abstand-6);
+}
+
+.marke-platzhalter {
+  color: var(--fehler);
+  font-weight: 600;
+}
+
+@media (min-width: 720px) {
+  .liste li {
+    grid-template-columns: minmax(12rem, 18rem) 1fr;
+    gap: var(--abstand-5);
+    align-items: start;
+  }
+
+  .ablauf {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .fuss {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+}
+
+@media (min-width: 960px) {
+  .wrap {
+    width: min(100% - 64px, var(--inhalt));
+  }
+
+  .hero {
+    padding-block: var(--abstand-7) var(--abstand-6);
+  }
+}
+
+@media (max-width: 719px) {
+  .kopf {
+    align-items: flex-start;
+  }
+
+  .kopf-rechts {
+    width: 100%;
+    justify-content: space-between;
+    gap: var(--abstand-3);
+  }
+
+  .nav {
+    width: 100%;
+    gap: var(--abstand-2) var(--abstand-4);
+  }
+
+  .kopf-rechts .ruf-knopf {
+    width: 100%;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--abstand-3);
+  }
+
+  .kopf-rechts .ruf-nummer {
+    font-size: 28px;
+  }
+
+  .hero {
+    padding-block: var(--abstand-5) var(--abstand-4);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
