@@ -24,6 +24,6 @@ Das Formular prüft die Eingaben nur im Browser und zeigt eine Bestätigung. Es 
 
 ## Noch nicht vorgegeben, deshalb nicht eingesetzt
 
-- Logo-Dateien. Die Wortmarke steht als Text.
+- Die SVG-Originale aus dem Designboard (`logo.svg`, `logo-negativ.svg` und die Favicon-SVGs) liegen nicht als Dateien vor. Eingesetzt sind die im PDF eingebetteten PNG-Fassungen `logo.png`, `logo-negativ.png` und der Favicons.
 - Meta Descriptions für Konstanzprüfung und Reparatur. Die vorhandenen Beschreibungen sind aus den Seitentexten abgeleitet.
 - Eine eigene Seite für Umzug und Demontage. Der Leistungsname steht nur auf der Startseite.
